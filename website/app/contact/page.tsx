@@ -1,3 +1,17 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact and Support | NonMouse",
+  description: "Contact NonMouse for product support, purchase questions, refunds, privacy requests, and legal disclosure requests.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    url: "https://nonmouse.com/contact",
+    title: "Contact and Support | NonMouse",
+    description: "Contact NonMouse for product support, purchase questions, refunds, privacy requests, and legal disclosure requests.",
+  },
+};
+
 export default function Contact() {
   return (
     <div className="min-h-screen bg-background py-24">

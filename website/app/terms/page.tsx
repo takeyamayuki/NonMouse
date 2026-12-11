@@ -1,3 +1,17 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | NonMouse",
+  description: "Terms governing use of the NonMouse website, open-source desktop software, downloadable builds, and supporter services.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    type: "website",
+    url: "https://nonmouse.com/terms",
+    title: "Terms of Service | NonMouse",
+    description: "Terms governing use of the NonMouse website, open-source desktop software, downloadable builds, and supporter services.",
+  },
+};
+
 export default function TermsOfService() {
   return (
     <div className="min-h-screen bg-background py-24">

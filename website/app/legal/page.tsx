@@ -1,3 +1,17 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Commerce Disclosure | NonMouse",
+  description: "Seller, payment, delivery, refund, and contact disclosures for NonMouse digital offerings and supporter payments.",
+  alternates: { canonical: "/legal" },
+  openGraph: {
+    type: "website",
+    url: "https://nonmouse.com/legal",
+    title: "Commerce Disclosure | NonMouse",
+    description: "Seller, payment, delivery, refund, and contact disclosures for NonMouse digital offerings and supporter payments.",
+  },
+};
+
 export default function LegalDisclosure() {
   const rows = [
     ["Product / Public Brand Name", "NonMouse"],

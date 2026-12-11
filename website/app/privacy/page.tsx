@@ -1,3 +1,17 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | NonMouse",
+  description: "How NonMouse handles website analytics, supporter payments, contact information, and locally processed webcam input.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    url: "https://nonmouse.com/privacy",
+    title: "Privacy Policy | NonMouse",
+    description: "How NonMouse handles website analytics, supporter payments, contact information, and locally processed webcam input.",
+  },
+};
+
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-background py-24">

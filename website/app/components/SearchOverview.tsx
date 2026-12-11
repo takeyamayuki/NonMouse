@@ -1,0 +1,44 @@
+const questions = [
+  {
+    question: "What is NonMouse?",
+    answer: "NonMouse is desktop software that uses your webcam to detect hand gestures and translate hand movement into mouse cursor control.",
+  },
+  {
+    question: "Does NonMouse upload webcam video?",
+    answer: "No. The desktop app is designed to process webcam input locally on your device. NonMouse does not operate a server that receives or stores webcam video from the app.",
+  },
+  {
+    question: "Which operating systems are supported?",
+    answer: "Current downloads are available for Windows and macOS from the project's GitHub Releases page.",
+  },
+];
+
+export function SearchOverview() {
+  return (
+    <section aria-labelledby="about-nonmouse" className="border-y bg-muted/30 py-16">
+      <div className="container mx-auto px-4">
+        <div className="mx-auto max-w-4xl">
+          <h2 id="about-nonmouse" className="text-3xl font-bold tracking-tight md:text-4xl">
+            Webcam hand gesture mouse control for Windows and macOS
+          </h2>
+          <p className="mt-5 text-lg leading-8 text-muted-foreground">
+            NonMouse turns a standard webcam into a hands-free cursor controller. It tracks hand movement locally on your computer, works alongside keyboard input, and can be opened with a global hotkey.
+          </p>
+
+          <div id="faq" className="mt-10 grid gap-6 md:grid-cols-3">
+            {questions.map(({ question, answer }) => (
+              <article key={question} className="rounded-xl border bg-background p-6 shadow-sm">
+                <h3 className="text-lg font-semibold">{question}</h3>
+                <p className="mt-3 leading-7 text-muted-foreground">{answer}</p>
+              </article>
+            ))}
+          </div>
+
+          <a className="mt-8 inline-flex font-semibold underline underline-offset-4" href="#download">
+            View available downloads
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

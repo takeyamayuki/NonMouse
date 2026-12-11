@@ -1,0 +1,16 @@
+# NonMouse
+
+NonMouse is desktop software for Windows and macOS that uses a standard webcam to detect hand gestures and translate hand movement into mouse cursor control. The app is designed to process webcam input locally on the user's device; NonMouse does not operate a server that receives, stores, or reviews webcam video from the desktop app.
+
+Official website: https://nonmouse.com/
+Downloads and source: https://github.com/takeyamayuki/NonMouse/releases
+Privacy policy: https://nonmouse.com/privacy
+Support contact: https://nonmouse.com/contact
+Frequently asked questions: https://nonmouse.com/#faq
+
+Key facts:
+- Requires a webcam and host computer.
+- Current downloads are available for Windows and macOS.
+- Supports global hotkey access.
+- Works alongside keyboard input.
+- Webcam processing is designed to stay on the local device.

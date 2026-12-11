@@ -6,12 +6,14 @@ import { Demo } from "./components/Demo";
 import { Testimonials } from "./components/Testimonials";
 import { Download } from "./components/Download";
 import { Footer } from "./components/Footer";
+import { SearchOverview } from "./components/SearchOverview";
 
 export default function Home() {
   return (
     <main>
       <Header />
       <Hero />
+      <SearchOverview />
       <Features />
       <HowItWorks />
       <Demo />

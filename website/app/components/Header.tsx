@@ -64,14 +64,15 @@ export function Header() {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
-          <div className="flex items-center space-x-3">
-            <HandMetal className="w-8 h-8 text-primary" />
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <HandMetal className="w-7 h-7 sm:w-8 sm:h-8 text-primary shrink-0" />
             <Image
-              src="https://user-images.githubusercontent.com/22733958/183041432-cf6cc6f4-3a6f-4070-91a8-d0a7f7abf59f.JPG"
+              src="/nonmouse-logo.png"
               alt="NonMouse Logo"
-              width={200}
-              height={66}
-              className="h-8 w-auto"
+              width={1360}
+              height={216}
+              priority
+              className="w-[150px] sm:w-[180px] h-auto"
             />
           </div>
           <nav className="hidden md:flex items-center space-x-8">

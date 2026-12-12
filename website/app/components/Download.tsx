@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { AppWindow as Windows, Apple, Link as Linux } from "lucide-react";
 import { useEffect, useState } from "react";
 import { detectPlatform, getPlatformDownloadUrl } from "@/lib/platform-utils";
+import { trackDownloadAndNavigate } from "@/lib/analytics";
 import {
   hasValidKoFiSupportLink,
   hasValidSupporterPaymentLink,
@@ -52,10 +53,9 @@ export function Download() {
   }, []);
 
   const handleDownload = (platform: string) => {
-    trackMonetizationEvent("download_cta_click", { placement: "download_section", platform });
     const url = getPlatformDownloadUrl(platform, latestRelease);
     if (url) {
-      window.location.href = url;
+      trackDownloadAndNavigate(url, { placement: "download_section", platform });
     }
   };
 

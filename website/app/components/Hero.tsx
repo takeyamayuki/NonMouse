@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Github } from "lucide-react";
 import { useRef, useEffect, useState } from "react";
 import { detectPlatform, getPlatformDownloadUrl } from "@/lib/platform-utils";
+import { trackDownloadAndNavigate } from "@/lib/analytics";
 import {
   hasValidSupporterPaymentLink,
   trackMonetizationEvent,
@@ -35,10 +36,9 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 1], [0.3, 0.1]);
 
   const handleDownload = () => {
-    trackMonetizationEvent("download_cta_click", { placement: "hero" });
     const url = getPlatformDownloadUrl(userPlatform, latestRelease);
     if (url) {
-      window.location.href = url;
+      trackDownloadAndNavigate(url, { placement: "hero", platform: userPlatform });
     }
   };
 

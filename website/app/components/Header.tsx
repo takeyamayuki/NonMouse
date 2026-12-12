@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { HandMetal } from "lucide-react";
 import Image from "next/image";
 import { detectPlatform, getPlatformDownloadUrl } from "@/lib/platform-utils";
+import { trackDownloadAndNavigate } from "@/lib/analytics";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -49,7 +50,7 @@ export function Header() {
   const handleDownload = () => {
     const url = getPlatformDownloadUrl(userPlatform, latestRelease);
     if (url) {
-      window.location.href = url;
+      trackDownloadAndNavigate(url, { placement: "header", platform: userPlatform });
     }
   };
 

@@ -1,18 +1,21 @@
-export function getPlatformDownloadUrl(platform: string, latestRelease: any | null): string {
-  if (!latestRelease) return "";
+const latestReleaseUrl = "https://github.com/takeyamayuki/NonMouse/releases/latest";
+const linuxInstallUrl = "https://github.com/takeyamayuki/NonMouse?tab=readme-ov-file#-pypi";
 
-  if (platform === "PC" || platform === "Unknown") {
-    return "https://github.com/takeyamayuki/NonMouse/releases/latest";
+export function getPlatformDownloadUrl(platform: string, latestRelease: any | null): string {
+  if (platform === "Linux") {
+    return linuxInstallUrl;
   }
 
-  if (platform === "Linux") {
-    return "https://github.com/takeyamayuki/NonMouse?tab=readme-ov-file#-pypi";
+  if (platform === "PC" || platform === "Unknown" || !latestRelease) {
+    return latestReleaseUrl;
   }
 
   const pattern = platform === "Windows" ? /win/i : /mac/i;
-  const asset = latestRelease.assets.find((asset: any) => pattern.test(asset.name));
-  
-  return asset ? asset.browser_download_url : "https://github.com/takeyamayuki/NonMouse/releases/latest";
+  const asset = Array.isArray(latestRelease.assets)
+    ? latestRelease.assets.find((candidate: any) => pattern.test(candidate.name))
+    : undefined;
+
+  return asset ? asset.browser_download_url : latestReleaseUrl;
 }
 
 export function detectPlatform(): string {

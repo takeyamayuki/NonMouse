@@ -81,6 +81,7 @@ export function Download() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {downloads.map((platform, index) => {
             const isUserPlatform = platform.name === userPlatform;
+            const downloadUrl = getPlatformDownloadUrl(platform.name, latestRelease);
             return (
               <motion.div
                 key={index}
@@ -97,11 +98,13 @@ export function Download() {
                   <p className="text-sm text-muted-foreground mb-4">
                     {latestRelease ? latestRelease.tag_name : "Loading..."}
                   </p>
-                  <Button 
-                    className="w-full"
-                    onClick={() => handleDownload(platform.name)}
-                  >
-                    {isUserPlatform ? "Download for your system" : "Download"}
+                  <Button className="w-full" asChild>
+                    <a href={downloadUrl} onClick={(event) => {
+                      event.preventDefault();
+                      handleDownload(platform.name);
+                    }}>
+                      {isUserPlatform ? "Download for your system" : "Download"}
+                    </a>
                   </Button>
                 </Card>
               </motion.div>

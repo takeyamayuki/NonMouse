@@ -54,6 +54,8 @@ export function Header() {
     }
   };
 
+  const downloadUrl = getPlatformDownloadUrl(userPlatform, latestRelease);
+
   return (
     <motion.header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -89,8 +91,13 @@ export function Header() {
             >
               How It Works
             </button>
-            <Button onClick={handleDownload}>
-              Download for {userPlatform}
+            <Button asChild>
+              <a href={downloadUrl} onClick={(event) => {
+                event.preventDefault();
+                handleDownload();
+              }}>
+                Download for {userPlatform}
+              </a>
             </Button>
           </nav>
         </div>

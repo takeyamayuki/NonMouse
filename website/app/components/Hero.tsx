@@ -46,6 +46,8 @@ export function Hero() {
     trackMonetizationEvent("support_cta_click", { placement: "hero" });
   };
 
+  const downloadUrl = getPlatformDownloadUrl(userPlatform, latestRelease);
+
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-24 lg:pb-12">
       <div className="absolute inset-0 z-0">
@@ -122,9 +124,14 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="flex flex-wrap gap-4"
             >
-              <Button size="lg" className="text-lg px-8 group" onClick={handleDownload}>
-                Download for {userPlatform}
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <Button size="lg" className="text-lg px-8 group" asChild>
+                <a href={downloadUrl} onClick={(event) => {
+                  event.preventDefault();
+                  handleDownload();
+                }}>
+                  Download for {userPlatform}
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </a>
               </Button>
               {hasValidSupporterPaymentLink ? (
                 <a

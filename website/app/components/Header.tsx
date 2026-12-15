@@ -7,10 +7,11 @@ import { HandMetal } from "lucide-react";
 import Image from "next/image";
 import { detectPlatform, getPlatformDownloadUrl } from "@/lib/platform-utils";
 import { trackDownloadAndNavigate } from "@/lib/analytics";
+import { getLatestRelease, type GitHubRelease } from "@/lib/github-release";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [latestRelease, setLatestRelease] = useState<any>(null);
+  const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(null);
   const [userPlatform, setUserPlatform] = useState<string>("PC");
 
   useEffect(() => {
@@ -23,12 +24,7 @@ export function Header() {
     // Detect platform and fetch latest release
     setUserPlatform(detectPlatform());
 
-    fetch("https://api.github.com/repos/takeyamayuki/NonMouse/releases/latest")
-      .then((res) => res.json())
-      .then((data) => {
-        setLatestRelease(data);
-      })
-      .catch(console.error);
+    getLatestRelease().then(setLatestRelease);
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

@@ -1,7 +1,9 @@
+import type { GitHubRelease } from "@/lib/github-release";
+
 const latestReleaseUrl = "https://github.com/takeyamayuki/NonMouse/releases/latest";
 const linuxInstallUrl = "https://github.com/takeyamayuki/NonMouse?tab=readme-ov-file#-pypi";
 
-export function getPlatformDownloadUrl(platform: string, latestRelease: any | null): string {
+export function getPlatformDownloadUrl(platform: string, latestRelease: GitHubRelease | null): string {
   if (platform === "Linux") {
     return linuxInstallUrl;
   }
@@ -12,7 +14,7 @@ export function getPlatformDownloadUrl(platform: string, latestRelease: any | nu
 
   const pattern = platform === "Windows" ? /win/i : /mac/i;
   const asset = Array.isArray(latestRelease.assets)
-    ? latestRelease.assets.find((candidate: any) => pattern.test(candidate.name))
+    ? latestRelease.assets.find((candidate) => pattern.test(candidate.name))
     : undefined;
 
   return asset ? asset.browser_download_url : latestReleaseUrl;

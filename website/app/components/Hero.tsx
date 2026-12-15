@@ -7,6 +7,7 @@ import { ArrowRight, Github } from "lucide-react";
 import { useRef, useEffect, useState } from "react";
 import { detectPlatform, getPlatformDownloadUrl } from "@/lib/platform-utils";
 import { trackDownloadAndNavigate } from "@/lib/analytics";
+import { getLatestRelease, type GitHubRelease } from "@/lib/github-release";
 import {
   hasValidSupporterPaymentLink,
   trackMonetizationEvent,
@@ -19,18 +20,13 @@ export function Hero() {
     offset: ["start start", "end start"]
   });
 
-  const [latestRelease, setLatestRelease] = useState<any>(null);
+  const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(null);
   const [userPlatform, setUserPlatform] = useState<string>("PC");
 
   useEffect(() => {
     setUserPlatform(detectPlatform());
 
-    fetch("https://api.github.com/repos/takeyamayuki/NonMouse/releases/latest")
-      .then((res) => res.json())
-      .then((data) => {
-        setLatestRelease(data);
-      })
-      .catch(console.error);
+    getLatestRelease().then(setLatestRelease);
   }, []);
 
   const opacity = useTransform(scrollYProgress, [0, 1], [0.3, 0.1]);

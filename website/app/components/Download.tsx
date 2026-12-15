@@ -7,6 +7,7 @@ import { AppWindow as Windows, Apple, Link as Linux } from "lucide-react";
 import { useEffect, useState } from "react";
 import { detectPlatform, getPlatformDownloadUrl } from "@/lib/platform-utils";
 import { trackDownloadAndNavigate } from "@/lib/analytics";
+import { getLatestRelease, type GitHubRelease } from "@/lib/github-release";
 import {
   hasValidKoFiSupportLink,
   hasValidSupporterPaymentLink,
@@ -34,22 +35,14 @@ const downloads = [
 ];
 
 export function Download() {
-  const [latestRelease, setLatestRelease] = useState<any>(null);
+  const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(null);
   const [userPlatform, setUserPlatform] = useState<string>("PC");
 
   useEffect(() => {
     // Detect user's platform
     setUserPlatform(detectPlatform());
 
-    // Fetch latest release from GitHub
-    fetch("https://api.github.com/repos/takeyamayuki/NonMouse/releases/latest")
-      .then((res) => res.json())
-      .then((data) => {
-        setLatestRelease(data);
-      })
-      .catch((error) => {
-        console.error("Error fetching release:", error);
-      });
+    getLatestRelease().then(setLatestRelease);
   }, []);
 
   const handleDownload = (platform: string) => {

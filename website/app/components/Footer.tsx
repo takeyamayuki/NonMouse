@@ -15,6 +15,7 @@ export function Footer() {
             <a href="/privacy" className="hover:text-primary">Privacy</a>
             <a href="/legal" className="hover:text-primary">Commerce Disclosure</a>
             <a href="/contact" className="hover:text-primary">Contact</a>
+            <a href="/hands-on-desk-webcam-mouse" className="hover:text-primary">Webcam mouse guide</a>
             <a
               href="https://github.com/takeyamayuki/NonMouse"
               target="_blank"

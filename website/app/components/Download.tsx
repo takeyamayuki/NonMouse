@@ -68,7 +68,7 @@ export function Download() {
         >
           <h2 className="text-4xl font-bold mb-4">Download NonMouse</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Available for all major platforms. Download and start using NonMouse today.
+            Windows and macOS builds are on this page. The Linux card opens the PyPI install notes.
           </p>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
@@ -78,6 +78,8 @@ export function Download() {
             return (
               <motion.div
                 key={index}
+                id={`download-${platform.name.toLowerCase()}`}
+                className="scroll-mt-24"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}

@@ -68,7 +68,17 @@ export function Features() {
                   <CardTitle>{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">{feature.description}</p>
+                  {feature.title === "Easy Installation" ? (
+                    <p className="text-muted-foreground">
+                      Download the latest{" "}
+                      <a href="#download" className="font-semibold text-foreground underline underline-offset-4">
+                        Windows or macOS release
+                      </a>
+                      .
+                    </p>
+                  ) : (
+                    <p className="text-muted-foreground">{feature.description}</p>
+                  )}
                 </CardContent>
               </Card>
             </motion.div>

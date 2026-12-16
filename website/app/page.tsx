@@ -7,10 +7,15 @@ import { Testimonials } from "./components/Testimonials";
 import { Download } from "./components/Download";
 import { Footer } from "./components/Footer";
 import { SearchOverview } from "./components/SearchOverview";
+import { homeStructuredData } from "@/lib/home-structured-data";
 
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
+      />
       <Header />
       <Hero />
       <SearchOverview />

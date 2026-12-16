@@ -9,7 +9,15 @@ const questions = [
   },
   {
     question: "Which operating systems are supported?",
-    answer: "Current downloads are available for Windows and macOS from the project's GitHub Releases page.",
+    answer: (
+      <>
+        Current downloads are available for Windows and macOS on the{" "}
+        <a className="font-semibold text-foreground underline underline-offset-4" href="#download">
+          download page
+        </a>
+        .
+      </>
+    ),
   },
 ];
 
@@ -25,13 +33,24 @@ export function SearchOverview() {
             NonMouse turns a standard webcam into a hands-free cursor controller. It tracks hand movement locally on your computer, works alongside keyboard input, and can be opened with a global hotkey.
           </p>
 
-          <div id="faq" className="mt-10 grid gap-6 md:grid-cols-3">
+          <div id="faq" className="mt-10 grid gap-6 md:grid-cols-2">
             {questions.map(({ question, answer }) => (
               <article key={question} className="rounded-xl border bg-background p-6 shadow-sm">
                 <h3 className="text-lg font-semibold">{question}</h3>
                 <p className="mt-3 leading-7 text-muted-foreground">{answer}</p>
               </article>
             ))}
+            <a
+              href="/hands-on-desk-webcam-mouse"
+              className="rounded-xl border bg-background p-6 shadow-sm"
+            >
+              <h3 className="text-lg font-semibold">
+                How do I use a webcam as a mouse while my hands stay on the desk?
+              </h3>
+              <p className="mt-3 leading-7 text-muted-foreground">
+                Open the guide for camera placement, typing, the Windows and macOS downloads, and hand movements.
+              </p>
+            </a>
           </div>
 
           <a className="mt-8 inline-flex font-semibold underline underline-offset-4" href="#download">

@@ -27,8 +27,8 @@ export function Demo() {
           className="max-w-4xl mx-auto rounded-xl overflow-hidden"
         >
           <Image
-            src="/nonmouse-demo.gif"
-            alt="NonMouse controlling a desktop application with hand gestures"
+            src="/nonmouse-seamless-integration.gif"
+            alt="NonMouse fitting naturally into an everyday laptop workflow"
             width={800}
             height={450}
             className="w-full rounded-2xl"

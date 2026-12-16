@@ -27,12 +27,12 @@ export function Demo() {
           className="max-w-4xl mx-auto rounded-xl overflow-hidden"
         >
           <Image
-            src="https://i.gyazo.com/098d853fe184b677b10a9c0e7716484a.png"
-            alt="NonMouse Demo"
+            src="/nonmouse-demo.gif"
+            alt="NonMouse controlling a desktop application with hand gestures"
             width={800}
-            height={600}
+            height={450}
             className="w-full rounded-2xl"
-            priority
+            unoptimized
           />
         </motion.div>
       </div>

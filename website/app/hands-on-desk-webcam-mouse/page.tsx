@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
+import { GuideDownloadButtons } from "./GuideDownloadButtons";
 
 const pageUrl = "https://nonmouse.com/hands-on-desk-webcam-mouse";
 const pageTitle = "Webcam mouse with hands on the desk | NonMouse";
@@ -196,11 +197,10 @@ export default function HandsOnDeskWebcamMousePage() {
           ))}
 
           <div className="mt-12 flex flex-col items-start gap-4 border-t pt-8">
-            <a
-              className="inline-flex max-w-full items-center justify-center rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground"
-              href="https://nonmouse.com/#download"
-            >
-              Download for Windows or macOS
+            <p className="text-lg font-semibold">Choose your system to start the latest download:</p>
+            <GuideDownloadButtons />
+            <a className="font-semibold underline underline-offset-4" href="https://nonmouse.com/#download">
+              Compare all installation options
             </a>
             <a className="font-semibold underline underline-offset-4" href="https://github.com/takeyamayuki/NonMouse/releases/latest">
               Latest GitHub release

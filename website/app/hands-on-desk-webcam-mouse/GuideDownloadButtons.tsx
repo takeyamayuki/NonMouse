@@ -8,7 +8,7 @@ import { getPlatformDownloadUrl } from "@/lib/platform-utils";
 
 const platforms = ["Windows", "macOS"] as const;
 
-export function GuideDownloadButtons() {
+export function GuideDownloadButtons({ placement }: { placement: string }) {
   const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(null);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export function GuideDownloadButtons() {
               onClick={(event) => {
                 event.preventDefault();
                 trackDownloadAndNavigate(url, {
-                  placement: "hands_on_desk_guide",
+                  placement,
                   platform,
                 });
               }}

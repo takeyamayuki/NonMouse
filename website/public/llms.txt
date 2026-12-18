@@ -8,6 +8,7 @@ Privacy policy: https://nonmouse.com/privacy
 Support contact: https://nonmouse.com/contact
 Frequently asked questions: https://nonmouse.com/#faq
 Hands-on-desk webcam mouse guide: https://nonmouse.com/hands-on-desk-webcam-mouse
+Three-step setup answer: https://nonmouse.com/hands-on-desk-webcam-mouse#quick-start
 
 Key facts:
 - Requires a webcam and host computer.

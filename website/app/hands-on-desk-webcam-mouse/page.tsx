@@ -35,6 +35,12 @@ const guideQuestions = [
   },
 ] as const;
 
+const quickStartSteps = [
+  "Download the Windows or macOS build and unzip it.",
+  "Open NonMouse, choose your webcam, and select Above when the camera points down at your hand on the desk.",
+  "Set sensitivity, continue, then hold Alt on Windows or Command on macOS only while you want your hand to move the pointer.",
+] as const;
+
 export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
@@ -71,7 +77,7 @@ const structuredData = {
       description: pageDescription,
       inLanguage: "en",
       datePublished: "2026-12-17",
-      dateModified: "2026-12-17",
+      dateModified: "2026-12-19",
       mainEntityOfPage: pageUrl,
       author: {
         "@type": "Person",
@@ -86,6 +92,29 @@ const structuredData = {
         url: "https://nonmouse.com/",
         downloadUrl: "https://github.com/takeyamayuki/NonMouse/releases/latest",
       },
+    },
+    {
+      "@type": "HowTo",
+      "@id": `${pageUrl}#quick-start`,
+      name: "Use a webcam as a mouse with your hands on the desk",
+      description: "Download NonMouse, position the webcam above your hand, and use the Windows or macOS hotkey to control when the pointer moves.",
+      totalTime: "PT5M",
+      tool: [{ "@type": "HowToTool", name: "Webcam" }, { "@type": "HowToTool", name: "Windows or macOS computer" }],
+      step: quickStartSteps.map((text, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: ["Download NonMouse", "Place the webcam", "Use the control hotkey"][index],
+        text,
+        url: `${pageUrl}#quick-start-step-${index + 1}`,
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "NonMouse", item: "https://nonmouse.com/" },
+        { "@type": "ListItem", position: 2, name: "Hands-on-desk webcam mouse guide", item: pageUrl },
+      ],
     },
     {
       "@type": "FAQPage",
@@ -125,6 +154,30 @@ export default function HandsOnDeskWebcamMousePage() {
             </a>
             .
           </p>
+
+          <section id="quick-start" aria-labelledby="quick-start-heading" className="mt-10 rounded-xl border bg-muted/30 p-6 sm:p-8">
+            <h2 id="quick-start-heading" className="text-2xl font-semibold leading-snug">Quick start: webcam mouse in three steps</h2>
+            <ol className="mt-5 list-decimal space-y-3 pl-5 leading-7">
+              {quickStartSteps.map((step, index) => (
+                <li key={step} id={`quick-start-step-${index + 1}`}>{step}</li>
+              ))}
+            </ol>
+            <p className="mt-6 font-semibold">Choose your system to start the latest download:</p>
+            <div className="mt-3">
+              <GuideDownloadButtons placement="hands_on_desk_guide_quick_start" />
+            </div>
+          </section>
+
+          <nav aria-label="Guide sections" className="mt-8">
+            <p className="font-semibold">Jump to a question:</p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {guideQuestions.map((item) => (
+                <li key={item.id}>
+                  <a className="underline underline-offset-4" href={`#${item.id}`}>{item.question}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {guideQuestions.map((item) => (
             <section key={item.id} id={item.id} className="mt-12 scroll-mt-24">
@@ -198,7 +251,7 @@ export default function HandsOnDeskWebcamMousePage() {
 
           <div className="mt-12 flex flex-col items-start gap-4 border-t pt-8">
             <p className="text-lg font-semibold">Choose your system to start the latest download:</p>
-            <GuideDownloadButtons />
+            <GuideDownloadButtons placement="hands_on_desk_guide_end" />
             <a className="font-semibold underline underline-offset-4" href="https://nonmouse.com/#download">
               Compare all installation options
             </a>

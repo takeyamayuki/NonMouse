@@ -10,6 +10,10 @@ function getGtag() {
   }).gtag;
 }
 
+export function trackAnalyticsEvent(eventName: string, params: GtagEventParams = {}) {
+  getGtag()?.("event", eventName, params);
+}
+
 export function trackDownloadAndNavigate(
   url: string,
   details: { placement: string; platform: string },

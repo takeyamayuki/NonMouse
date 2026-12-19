@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { GuideDownloadButtons } from "./GuideDownloadButtons";
+import { GuideFunnelTracking } from "./GuideFunnelTracking";
 
 const pageUrl = "https://nonmouse.com/hands-on-desk-webcam-mouse";
 const pageTitle = "Webcam mouse with hands on the desk | NonMouse";
@@ -77,7 +78,7 @@ const structuredData = {
       description: pageDescription,
       inLanguage: "en",
       datePublished: "2026-12-17",
-      dateModified: "2026-12-19",
+      dateModified: "2026-12-20",
       mainEntityOfPage: pageUrl,
       author: {
         "@type": "Person",
@@ -135,6 +136,7 @@ export default function HandsOnDeskWebcamMousePage() {
   return (
     <main>
       <Header />
+      <GuideFunnelTracking />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -249,7 +251,7 @@ export default function HandsOnDeskWebcamMousePage() {
             </section>
           ))}
 
-          <div className="mt-12 flex flex-col items-start gap-4 border-t pt-8">
+          <div id="guide-end-downloads" className="mt-12 flex scroll-mt-24 flex-col items-start gap-4 border-t pt-8">
             <p className="text-lg font-semibold">Choose your system to start the latest download:</p>
             <GuideDownloadButtons placement="hands_on_desk_guide_end" />
             <a className="font-semibold underline underline-offset-4" href="https://nonmouse.com/#download">

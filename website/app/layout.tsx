@@ -7,6 +7,7 @@ const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nonmouse.com'),
+  manifest: '/site.webmanifest',
   title: 'NonMouse for Windows and macOS - Webcam Hand Gesture Mouse Control',
   description: 'Control your computer cursor with hand gestures using a webcam. NonMouse runs on Windows and macOS, processes webcam input locally, and is available from GitHub Releases.',
   keywords: ['hand gesture', 'mouse control', 'computer interface', 'webcam', 'accessibility'],

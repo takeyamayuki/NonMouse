@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "NonMouse - Webcam Hand Gesture Mouse Control",
+  "short_name": "NonMouse",
+  "description": "Control a Windows or macOS computer cursor with hand gestures detected by a webcam. Webcam input is processed locally on the device.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
+  "categories": ["productivity", "utilities", "accessibility"]
+}

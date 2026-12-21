@@ -7,6 +7,7 @@ import { Testimonials } from "./components/Testimonials";
 import { Download } from "./components/Download";
 import { Footer } from "./components/Footer";
 import { SearchOverview } from "./components/SearchOverview";
+import { DownloadFunnelTracking } from "./components/DownloadFunnelTracking";
 import { homeStructuredData } from "@/lib/home-structured-data";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
       />
+      <DownloadFunnelTracking />
       <Header />
       <Hero />
       <SearchOverview />

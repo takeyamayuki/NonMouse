@@ -45,7 +45,7 @@ export function Hero() {
   const downloadUrl = getPlatformDownloadUrl(userPlatform, latestRelease);
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-24 lg:pb-12">
+    <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-24 lg:pb-12">
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background/90 z-10" />
       </div>

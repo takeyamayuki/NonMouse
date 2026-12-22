@@ -35,6 +35,7 @@ export function trackDownloadAndNavigate(
 
   gtag("event", "download_cta_click", {
     event_category: "conversion",
+    page_path: window.location.pathname,
     link_url: url,
     placement: details.placement,
     platform: details.platform,

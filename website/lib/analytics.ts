@@ -14,9 +14,10 @@ export function trackAnalyticsEvent(eventName: string, params: GtagEventParams =
   getGtag()?.("event", eventName, params);
 }
 
-export function trackDownloadAndNavigate(
+export function trackEventAndNavigate(
+  eventName: string,
   url: string,
-  details: { placement: string; platform: string },
+  params: GtagEventParams = {},
 ) {
   if (typeof window === "undefined" || !url) return;
 
@@ -33,15 +34,24 @@ export function trackDownloadAndNavigate(
     return;
   }
 
-  gtag("event", "download_cta_click", {
-    event_category: "conversion",
-    page_path: window.location.pathname,
-    link_url: url,
-    placement: details.placement,
-    platform: details.platform,
+  gtag("event", eventName, {
+    ...params,
     transport_type: "beacon",
     event_callback: navigate,
   });
 
   window.setTimeout(navigate, 500);
+}
+
+export function trackDownloadAndNavigate(
+  url: string,
+  details: { placement: string; platform: string },
+) {
+  trackEventAndNavigate("download_cta_click", url, {
+    event_category: "conversion",
+    page_path: typeof window === "undefined" ? "" : window.location.pathname,
+    link_url: url,
+    placement: details.placement,
+    platform: details.platform,
+  });
 }

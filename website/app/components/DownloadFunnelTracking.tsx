@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackAnalyticsEvent } from "@/lib/analytics";
+import { trackAnalyticsEvent, trackEventAndNavigate } from "@/lib/analytics";
 import { detectPlatform } from "@/lib/platform-utils";
 
 const ctaPlacements = [
@@ -41,8 +41,20 @@ export function DownloadFunnelTracking() {
     }
 
     const guideLink = document.getElementById("hands-on-desk-guide-link");
-    const trackGuideClick = () => {
-      trackAnalyticsEvent("guide_cta_click", {
+    const trackGuideClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      trackEventAndNavigate("guide_cta_click", "/hands-on-desk-webcam-mouse", {
         event_category: "conversion",
         page_path: "/",
         link_url: "/hands-on-desk-webcam-mouse",

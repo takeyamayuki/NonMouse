@@ -41,6 +41,7 @@ export function SearchOverview() {
               </article>
             ))}
             <a
+              id="hands-on-desk-guide-link"
               href="/hands-on-desk-webcam-mouse"
               className="rounded-xl border bg-background p-6 shadow-sm"
             >

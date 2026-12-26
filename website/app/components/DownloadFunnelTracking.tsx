@@ -6,6 +6,7 @@ import { detectPlatform } from "@/lib/platform-utils";
 
 const ctaPlacements = [
   { id: "hero", placement: "hero" },
+  { id: "about-nonmouse", placement: "search_overview" },
   { id: "download", placement: "download_section" },
 ] as const;
 
@@ -22,7 +23,7 @@ export function DownloadFunnelTracking() {
           if (!cta) continue;
 
           seen.add(cta.id);
-          trackAnalyticsEvent("download_cta_view", {
+          trackAnalyticsEvent(cta.id === "about-nonmouse" ? "search_overview_view" : "download_cta_view", {
             event_category: "conversion_funnel",
             page_path: "/",
             placement: cta.placement,
@@ -39,7 +40,22 @@ export function DownloadFunnelTracking() {
       if (element) observer.observe(element);
     }
 
-    return () => observer.disconnect();
+    const guideLink = document.getElementById("hands-on-desk-guide-link");
+    const trackGuideClick = () => {
+      trackAnalyticsEvent("guide_cta_click", {
+        event_category: "conversion",
+        page_path: "/",
+        link_url: "/hands-on-desk-webcam-mouse",
+        placement: "search_overview",
+        platform,
+      });
+    };
+    guideLink?.addEventListener("click", trackGuideClick);
+
+    return () => {
+      observer.disconnect();
+      guideLink?.removeEventListener("click", trackGuideClick);
+    };
   }, []);
 
   return null;

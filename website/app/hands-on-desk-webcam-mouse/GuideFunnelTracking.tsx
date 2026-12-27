@@ -11,6 +11,11 @@ const funnelSteps = [
 
 export function GuideFunnelTracking() {
   useEffect(() => {
+    trackAnalyticsEvent("guide_view", {
+      event_category: "conversion_funnel",
+      page_path: "/hands-on-desk-webcam-mouse",
+    });
+
     const seen = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {

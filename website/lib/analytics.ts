@@ -53,5 +53,8 @@ export function trackDownloadAndNavigate(
     link_url: url,
     placement: details.placement,
     platform: details.platform,
+    download_target: url.endsWith(".zip") ? "direct_zip" :
+      url.endsWith("#-pypi") ? "install_notes" :
+      url.endsWith("/releases/latest") ? "release_page" : "other",
   });
 }

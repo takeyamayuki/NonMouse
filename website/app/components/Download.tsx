@@ -75,6 +75,13 @@ export function Download() {
           {downloads.map((platform, index) => {
             const isUserPlatform = platform.name === userPlatform;
             const downloadUrl = getPlatformDownloadUrl(platform.name, latestRelease);
+            const linux = platform.name === "Linux";
+            const direct = downloadUrl.endsWith(".zip");
+            const architecture = downloadUrl.includes("applesilicon") ? "Apple silicon" :
+              downloadUrl.includes("x86_64") ? "x86-64" : "";
+            const detail = linux ? "Python package · PyPI" : direct
+              ? [architecture, latestRelease?.tag_name].filter(Boolean).join(" · ")
+              : "Choose the matching ZIP on GitHub";
             return (
               <motion.div
                 key={index}
@@ -91,14 +98,14 @@ export function Download() {
                   <platform.icon className="w-16 h-16 mx-auto mb-4 text-primary" />
                   <h3 className="text-xl font-semibold mb-2">{platform.name}</h3>
                   <p className="text-sm text-muted-foreground mb-4">
-                    {latestRelease ? latestRelease.tag_name : "Loading..."}
+                    {detail}
                   </p>
                   <Button className="w-full" asChild>
                     <a href={downloadUrl} onClick={(event) => {
                       event.preventDefault();
                       handleDownload(platform.name);
                     }}>
-                      {isUserPlatform ? "Download for your system" : "Download"}
+                      {linux ? "View install instructions" : direct ? `Download ${platform.name} ZIP` : "View GitHub releases"}
                     </a>
                   </Button>
                 </Card>

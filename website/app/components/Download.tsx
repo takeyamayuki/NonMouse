@@ -34,15 +34,26 @@ const downloads = [
   },
 ];
 
+// Keep verified, version-labelled links usable before hydration and on API failure.
+const fallbackRelease: GitHubRelease = {
+  tag_name: "2.7.0",
+  assets: ["NonMouse-win-x86_64-2.7.0.zip", "NonMouse-mac-applesilicon-2.7.0.zip"].map(name => ({
+    name,
+    browser_download_url: `https://github.com/takeyamayuki/NonMouse/releases/download/2.7.0/${name}`,
+  })),
+};
+
 export function Download() {
-  const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(null);
+  const [latestRelease, setLatestRelease] = useState<GitHubRelease>(fallbackRelease);
   const [userPlatform, setUserPlatform] = useState<string>("PC");
 
   useEffect(() => {
     // Detect user's platform
     setUserPlatform(detectPlatform());
 
-    getLatestRelease().then(setLatestRelease);
+    getLatestRelease().then(release => {
+      if (release) setLatestRelease(release);
+    });
   }, []);
 
   const handleDownload = (platform: string) => {

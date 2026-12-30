@@ -70,20 +70,14 @@ export function Download() {
   return (
     <section id="download" className="py-24 bg-background scroll-mt-24">
       <div className="container px-4 mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <h2 className="text-4xl font-bold mb-4">Download NonMouse</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Windows and macOS builds are on this page. The Linux card opens the PyPI install notes.
           </p>
-        </motion.div>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-          {downloads.map((platform, index) => {
+          {downloads.map((platform) => {
             const isUserPlatform = platform.name === userPlatform;
             const downloadUrl = getPlatformDownloadUrl(platform.name, latestRelease);
             const linux = platform.name === "Linux";
@@ -94,14 +88,10 @@ export function Download() {
               ? [architecture, latestRelease?.tag_name].filter(Boolean).join(" · ")
               : "Choose the matching ZIP on GitHub";
             return (
-              <motion.div
-                key={index}
+              <div
+                key={platform.name}
                 id={`download-${platform.name.toLowerCase()}`}
                 className="scroll-mt-24"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
               >
                 <Card className={`p-6 text-center hover:shadow-lg transition-shadow ${
                   isUserPlatform ? 'ring-2 ring-primary' : ''
@@ -120,7 +110,7 @@ export function Download() {
                     </a>
                   </Button>
                 </Card>
-              </motion.div>
+              </div>
             );
           })}
         </div>

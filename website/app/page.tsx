@@ -4,6 +4,7 @@ import { Features } from "./components/Features";
 import { HowItWorks } from "./components/HowItWorks";
 import { Demo } from "./components/Demo";
 import { Download } from "./components/Download";
+import { Pro } from "./components/Pro";
 import { Footer } from "./components/Footer";
 import { SearchOverview } from "./components/SearchOverview";
 import { DownloadFunnelTracking } from "./components/DownloadFunnelTracking";
@@ -24,6 +25,7 @@ export default function Home() {
       <HowItWorks />
       <Demo />
       <Download />
+      <Pro />
       <Footer />
     </main>
   );

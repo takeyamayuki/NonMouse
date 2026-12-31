@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  // Keep pages static and run the waitlist POST on the server.
   allowedDevOrigins: ['yukimac-mini.tailb01472.ts.net'],
   images: { 
     unoptimized: true,

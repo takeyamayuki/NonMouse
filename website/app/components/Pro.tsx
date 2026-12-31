@@ -1,0 +1,224 @@
+"use client";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Check, ArrowRight } from "lucide-react";
+import { trackAnalyticsEvent as track } from "@/lib/analytics";
+import { ideas } from "@/lib/pro";
+
+const field =
+  "mt-2 block w-full min-w-0 rounded-lg border bg-white p-3 text-base text-black";
+const action =
+  "flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-medium transition disabled:opacity-60";
+function Benefits({ items }: { items: string[] }) {
+  return (
+    <ul className="my-6 space-y-3 text-sm">
+      {items.map((t) => (
+        <li key={t} className="flex gap-3">
+          <Check aria-hidden size={17} className="shrink-0" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+export function Pro() {
+  const price = useRef<HTMLHeadingElement>(null);
+  const [open, setOpen] = useState(false);
+  const [state, setState] = useState("ready");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([row]) => {
+        if (row.isIntersecting) {
+          track("pro_plan_view", { price_usd: 19 });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.8, rootMargin: "-80px 0px 0px" },
+    );
+    if (price.current) observer.observe(price.current);
+    return () => observer.disconnect();
+  }, []);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (state === "saving") return;
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    setState("saving");
+    try {
+      const res = await fetch("/api/pro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw Error();
+      const result = await res.json();
+      if (!result.ok) throw Error();
+      setState("done");
+      if (result.created) {
+        track("pro_waitlist_signup", {
+          feature: String(data.feature),
+          intent: String(data.intent),
+          price_usd: 19,
+        });
+        if (data.intent === "yes")
+          track("pro_purchase_intent", { price_usd: 19 });
+      }
+    } catch {
+      setState("error");
+    }
+  }
+  return (
+    <section
+      id="pro"
+      className="scroll-mt-20 bg-zinc-50 px-4 py-16 text-zinc-950 md:py-24"
+    >
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
+          What would you want from Pro?
+        </h2>
+        <p className="mx-auto mb-9 mt-3 max-w-xl text-center text-zinc-600">
+          NonMouse stays free and open source. Help us decide which extra
+          controls to build.
+        </p>
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="flex flex-col rounded-3xl border bg-white p-6 sm:p-8">
+            <h3 className="text-xl font-semibold">NonMouse Free</h3>
+            <p className="my-4 text-4xl font-bold">$0</p>
+            <p className="text-sm text-zinc-600">
+              Available now for Windows and macOS
+            </p>
+            <Benefits
+              items={[
+                "Move the cursor with your webcam",
+                "Click with hand gestures",
+                "Toggle control with a global hotkey",
+                "Access the source code on GitHub",
+              ]}
+            />
+            <a
+              className={action + " mt-auto border hover:bg-zinc-100"}
+              href="#download"
+            >
+              Download free
+            </a>
+          </div>
+          <div className="min-w-0 rounded-3xl bg-zinc-950 p-6 text-white sm:p-8">
+            <h3 className="flex flex-wrap items-center justify-between gap-2 text-xl font-semibold">
+              NonMouse Pro
+              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
+                Proposed
+              </span>
+            </h3>
+            <p ref={price} className="my-4 text-4xl font-bold">
+              $19{" "}
+              <span className="text-sm font-normal text-zinc-300">
+                USD · one-time
+              </span>
+            </p>
+            <p className="text-sm text-zinc-300">
+              Feature ideas, not yet available:
+            </p>
+            <Benefits items={Object.values(ideas)} />
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="pro-form"
+              className={
+                action + " w-full bg-white text-black hover:bg-zinc-200"
+              }
+              onClick={() => {
+                if (!open) track("pro_cta_click", { price_usd: 19 });
+                setOpen(!open);
+                if (!open) requestAnimationFrame(() => document.getElementById("pro-form")?.scrollIntoView({block:"center"}));
+              }}
+            >
+              {open ? "Close form" : "Join Pro Early Access"}
+              <ArrowRight size={17} />
+            </button>
+            <p className="mt-3 text-center text-xs text-zinc-300">
+              Free waitlist · No payment or commitment
+            </p>
+          </div>
+        </div>
+        <div
+          id="pro-form"
+          hidden={!open}
+          className="mx-auto mt-5 max-w-xl rounded-3xl border bg-white p-6"
+        >
+          {state === "done" ? (
+            <p role="status">
+              You’re on the Pro waitlist. Thanks for helping us choose what to
+              build!
+            </p>
+          ) : (
+            <form className="space-y-5 text-sm" onSubmit={submit}>
+              <h3 className="text-xl font-semibold">Join the Pro waitlist</h3>
+              <input hidden tabIndex={-1} name="website" autoComplete="off" />
+              <label className="block">
+                Email address
+                <input
+                  className={field}
+                  required
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  name="email"
+                />
+              </label>
+              <label className="block">
+                Which feature matters most?
+                <select
+                  name="feature"
+                  required
+                  className={field}
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Choose one
+                  </option>
+                  {Object.entries(ideas).map(([k, v]) => (
+                    <option value={k} key={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <fieldset>
+                <legend>Would you buy Pro for $19 USD upfront?</legend>
+                <div className="mt-2 flex flex-wrap gap-5">
+                  {["Yes", "Maybe", "No"].map((t) => (
+                    <label className="flex items-center gap-2 py-2" key={t}>
+                      <input
+                        type="radio"
+                        name="intent"
+                        value={t.toLowerCase()}
+                        required
+                      />
+                      {t}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <p className="text-zinc-600">
+                We’ll use your answers to plan Pro and email you about early
+                access.{" "}
+                <a className="underline" href="/privacy">
+                  Privacy policy
+                </a>
+              </p>
+              {state === "error" && (
+                <p role="alert">
+                  We couldn’t save your response. Please try again later.
+                </p>
+              )}
+              <button
+                className={action + " w-full bg-black text-white"}
+                disabled={state === "saving"}
+              >
+                {state === "saving" ? "Saving…" : "Join the waitlist"}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

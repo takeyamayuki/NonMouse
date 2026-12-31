@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, ArrowRight } from "lucide-react";
 import { trackAnalyticsEvent as track } from "@/lib/analytics";
-import { ideas } from "@/lib/pro";
+import { ideas, proPrice } from "@/lib/pro";
 
 const field =
   "mt-2 block w-full min-w-0 rounded-lg border bg-white p-3 text-base text-black";
@@ -20,6 +20,12 @@ function Benefits({ items }: { items: string[] }) {
     </ul>
   );
 }
+const included = [
+  "Move the cursor with your webcam",
+  "Click with hand gestures",
+  "Toggle control with a global hotkey",
+  "Access the free edition’s source on GitHub",
+];
 export function Pro() {
   const price = useRef<HTMLHeadingElement>(null);
   const [open, setOpen] = useState(false);
@@ -28,7 +34,7 @@ export function Pro() {
     const observer = new IntersectionObserver(
       ([row]) => {
         if (row.isIntersecting) {
-          track("pro_plan_view", { price_usd: 19 });
+          track("pro_plan_view", { price_usd: proPrice });
           observer.disconnect();
         }
       },
@@ -46,7 +52,7 @@ export function Pro() {
       const res = await fetch("/api/pro", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, priceUSD: proPrice }),
       });
       if (!res.ok) throw Error();
       const result = await res.json();
@@ -56,10 +62,10 @@ export function Pro() {
         track("pro_waitlist_signup", {
           feature: String(data.feature),
           intent: String(data.intent),
-          price_usd: 19,
+          price_usd: proPrice,
         });
         if (data.intent === "yes")
-          track("pro_purchase_intent", { price_usd: 19 });
+          track("pro_purchase_intent", { price_usd: proPrice });
       }
     } catch {
       setState("error");
@@ -72,11 +78,13 @@ export function Pro() {
     >
       <div className="mx-auto max-w-4xl">
         <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
-          Would you pay $19 for NonMouse Pro?
+          Would you pay ${proPrice} for NonMouse Pro?
         </h2>
         <p className="mx-auto mb-9 mt-3 max-w-xl text-center text-zinc-600">
-          The open-source edition stays free. We’re considering a one-time $19
-          USD upgrade for custom gestures and per-app shortcuts.
+          The open-source edition stays free. We’re considering a one-time $
+          {proPrice}
+          USD upgrade for trackpad gestures, custom controls and per-app
+          shortcuts.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="flex flex-col rounded-3xl border bg-white p-6 sm:p-8">
@@ -85,14 +93,7 @@ export function Pro() {
             <p className="text-sm text-zinc-600">
               Available now for Windows and macOS
             </p>
-            <Benefits
-              items={[
-                "Move the cursor with your webcam",
-                "Click with hand gestures",
-                "Toggle control with a global hotkey",
-                "Access the source code on GitHub",
-              ]}
-            />
+            <Benefits items={included} />
             <a
               className={action + " mt-auto border hover:bg-zinc-100"}
               href="#download"
@@ -108,13 +109,15 @@ export function Pro() {
               </span>
             </h3>
             <p ref={price} className="my-4 text-5xl font-bold">
-              $19{" "}
+              ${proPrice}{" "}
               <span className="text-sm font-normal text-zinc-300">
                 USD · proposed one-time price
               </span>
             </p>
-            <p className="text-sm text-zinc-300">
-              Feature ideas, not yet available:
+            <p className="text-sm text-zinc-300">Everything in Free</p>
+            <Benefits items={included} />
+            <p className="border-t border-white/20 pt-5 text-sm font-semibold">
+              Pro features under consideration
             </p>
             <Benefits items={Object.values(ideas)} />
             <button
@@ -125,7 +128,7 @@ export function Pro() {
                 action + " w-full bg-white text-black hover:bg-zinc-200"
               }
               onClick={() => {
-                if (!open) track("pro_cta_click", { price_usd: 19 });
+                if (!open) track("pro_cta_click", { price_usd: proPrice });
                 setOpen(!open);
                 if (!open)
                   requestAnimationFrame(() =>
@@ -135,7 +138,7 @@ export function Pro() {
                   );
               }}
             >
-              {open ? "Close form" : "Get NonMouse Pro — $19"}
+              {open ? "Close form" : `Get NonMouse Pro — $${proPrice}`}
               <ArrowRight size={17} />
             </button>
             <p className="mt-3 text-center text-xs text-zinc-300">
@@ -190,7 +193,7 @@ export function Pro() {
               </label>
               <fieldset>
                 <legend>
-                  Would you buy Pro for a one-time payment of $19 USD?
+                  Would you buy Pro for a one-time payment of ${proPrice} USD?
                 </legend>
                 <div className="mt-2 flex flex-wrap gap-5">
                   {["Yes", "Maybe", "No"].map((t) => (

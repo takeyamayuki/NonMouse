@@ -1,10 +1,11 @@
 import { put } from "@vercel/blob";
 import { createHmac } from "node:crypto";
 import { z } from "zod";
-import { ideas } from "@/lib/pro";
+import { ideas, proPrice } from "@/lib/pro";
 
 const schema = z
   .object({
+    priceUSD: z.literal(proPrice),
     email: z.string().trim().max(254).email().toLowerCase(),
     feature: z.string().refine((v) => Object.hasOwn(ideas, v)),
     intent: z.enum(["yes", "maybe", "no"]),
@@ -40,12 +41,12 @@ export async function POST(req: Request) {
   const { email, feature, intent } = result.data;
   try {
     await put(
-      `pro19/${key(email)}.json`,
+      `pro${proPrice}/${key(email)}.json`,
       JSON.stringify({
         email,
         feature,
         intent,
-        priceUSD: 19,
+        priceUSD: proPrice,
         createdAt: new Date().toISOString(),
       }),
       {

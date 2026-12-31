@@ -72,11 +72,11 @@ export function Pro() {
     >
       <div className="mx-auto max-w-4xl">
         <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
-          What would you want from Pro?
+          Would you pay $19 for NonMouse Pro?
         </h2>
         <p className="mx-auto mb-9 mt-3 max-w-xl text-center text-zinc-600">
-          NonMouse stays free and open source. Help us decide which extra
-          controls to build.
+          The open-source edition stays free. We’re considering a one-time $19
+          USD upgrade for custom gestures and per-app shortcuts.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="flex flex-col rounded-3xl border bg-white p-6 sm:p-8">
@@ -104,13 +104,13 @@ export function Pro() {
             <h3 className="flex flex-wrap items-center justify-between gap-2 text-xl font-semibold">
               NonMouse Pro
               <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
-                Proposed
+                Not yet available
               </span>
             </h3>
-            <p ref={price} className="my-4 text-4xl font-bold">
+            <p ref={price} className="my-4 text-5xl font-bold">
               $19{" "}
               <span className="text-sm font-normal text-zinc-300">
-                USD · one-time
+                USD · proposed one-time price
               </span>
             </p>
             <p className="text-sm text-zinc-300">
@@ -127,14 +127,19 @@ export function Pro() {
               onClick={() => {
                 if (!open) track("pro_cta_click", { price_usd: 19 });
                 setOpen(!open);
-                if (!open) requestAnimationFrame(() => document.getElementById("pro-form")?.scrollIntoView({block:"center"}));
+                if (!open)
+                  requestAnimationFrame(() =>
+                    document
+                      .getElementById("pro-form")
+                      ?.scrollIntoView({ block: "center" }),
+                  );
               }}
             >
-              {open ? "Close form" : "Join Pro Early Access"}
+              {open ? "Close form" : "Get NonMouse Pro — $19"}
               <ArrowRight size={17} />
             </button>
             <p className="mt-3 text-center text-xs text-zinc-300">
-              Free waitlist · No payment or commitment
+              Launch notification only. No charge or pre-order.
             </p>
           </div>
         </div>
@@ -145,12 +150,14 @@ export function Pro() {
         >
           {state === "done" ? (
             <p role="status">
-              You’re on the Pro waitlist. Thanks for helping us choose what to
-              build!
+              You’re on the list. We’ll email you if Pro launches. No order was
+              placed.
             </p>
           ) : (
             <form className="space-y-5 text-sm" onSubmit={submit}>
-              <h3 className="text-xl font-semibold">Join the Pro waitlist</h3>
+              <h3 className="text-xl font-semibold">
+                Get notified when Pro launches
+              </h3>
               <input hidden tabIndex={-1} name="website" autoComplete="off" />
               <label className="block">
                 Email address
@@ -182,7 +189,9 @@ export function Pro() {
                 </select>
               </label>
               <fieldset>
-                <legend>Would you buy Pro for $19 USD upfront?</legend>
+                <legend>
+                  Would you buy Pro for a one-time payment of $19 USD?
+                </legend>
                 <div className="mt-2 flex flex-wrap gap-5">
                   {["Yes", "Maybe", "No"].map((t) => (
                     <label className="flex items-center gap-2 py-2" key={t}>
@@ -198,8 +207,8 @@ export function Pro() {
                 </div>
               </fieldset>
               <p className="text-zinc-600">
-                We’ll use your answers to plan Pro and email you about early
-                access.{" "}
+                We’ll use your answers to plan Pro and email you if it launches.
+                Signing up costs nothing and doesn’t place an order.{" "}
                 <a className="underline" href="/privacy">
                   Privacy policy
                 </a>
@@ -213,7 +222,7 @@ export function Pro() {
                 className={action + " w-full bg-black text-white"}
                 disabled={state === "saving"}
               >
-                {state === "saving" ? "Saving…" : "Join the waitlist"}
+                {state === "saving" ? "Saving…" : "Notify me at launch"}
               </button>
             </form>
           )}

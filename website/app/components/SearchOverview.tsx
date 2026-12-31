@@ -11,9 +11,9 @@ const questions = [
     question: "Which operating systems are supported?",
     answer: (
       <>
-        Current downloads are available for Windows and macOS on the{" "}
+        Choose a ZIP for Windows (x86-64) or macOS (Apple silicon). On Linux, install the Python package via PyPI. See{" "}
         <a className="font-semibold text-foreground underline underline-offset-4" href="#download">
-          download page
+          downloads and Linux instructions
         </a>
         .
       </>
@@ -30,7 +30,7 @@ export function SearchOverview() {
             Webcam hand gesture mouse control for Windows and macOS
           </h2>
           <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            NonMouse turns a standard webcam into a hands-free cursor controller. It tracks hand movement locally on your computer, works alongside keyboard input, and can be opened with a global hotkey.
+            NonMouse tracks your hand locally with a standard webcam. Hold Alt on Windows or Command on macOS to move the pointer with your hand. Release the key to keep typing without moving the pointer. On Linux, the pointer follows your hand whenever the camera detects it, with no hotkey.
           </p>
 
           <div id="faq" className="mt-10 grid gap-6 md:grid-cols-2">

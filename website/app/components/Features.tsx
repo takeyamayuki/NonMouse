@@ -18,7 +18,7 @@ const features = [
   {
     icon: Keyboard,
     title: "Global Hotkey Access",
-    description: "NonMouse can be invoked by the global hotkey even when this application is inactive."
+    description: "Hold Alt on Windows or Command on macOS to move the pointer even when another window is active. Linux has no hotkey."
   },
   {
     icon: Laptop,

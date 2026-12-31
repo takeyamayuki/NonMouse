@@ -20,7 +20,7 @@ export const homeStructuredData = {
       name: "NonMouse",
       alternateName: ["Non Mouse", "Webcam Hand Gesture Mouse"],
       applicationCategory: "UtilitiesApplication",
-      operatingSystem: ["Windows", "macOS"],
+      operatingSystem: ["Windows", "macOS", "Linux"],
       url: "https://nonmouse.com/",
       downloadUrl: "https://github.com/takeyamayuki/NonMouse/releases",
       author: { "@id": "https://nonmouse.com/#creator" },
@@ -29,7 +29,7 @@ export const homeStructuredData = {
       featureList: [
         "Hand gesture cursor control",
         "Webcam-based hand tracking",
-        "Global hotkey access",
+        "Hold Alt on Windows or Command on macOS for pointer control; Linux tracks without a hotkey",
         "Windows and macOS downloads",
         "Local webcam processing",
       ],
@@ -56,10 +56,10 @@ export const homeStructuredData = {
         },
         {
           "@type": "Question",
-          name: "Which operating systems does NonMouse support?",
+          name: "Which operating systems are supported?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Current downloads are available for Windows and macOS at https://nonmouse.com/#download.",
+            text: "Choose a ZIP for Windows (x86-64) or macOS (Apple silicon). On Linux, install the Python package via PyPI. See downloads and Linux instructions.",
           },
         },
       ],

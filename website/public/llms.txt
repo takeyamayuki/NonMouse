@@ -14,6 +14,6 @@ Key facts:
 - Requires a webcam and host computer.
 - Current executable downloads are Windows and macOS. The macOS file in the latest release is the Apple Silicon build.
 - On Windows and macOS, the pointer follows the hand only while Alt (Windows) or Command (macOS) is held, so typing can continue after the key is released.
-- The global hotkey is not available on Linux.
+- On Linux, install the Python package via PyPI. The pointer follows the detected hand without a hotkey. See https://nonmouse.com/#download for installation instructions.
 - Pointing the webcam down from above the hand is the placement for use with hands on the desk.
 - Webcam processing is designed to stay on the local device.

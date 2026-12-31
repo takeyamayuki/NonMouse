@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, ArrowRight } from "lucide-react";
 import { trackAnalyticsEvent as track } from "@/lib/analytics";
-import { ideas, proPrice } from "@/lib/pro";
+import { ideas, proPrice, desk, controls } from "@/lib/pro";
 
 const field =
   "mt-2 block w-full min-w-0 rounded-lg border bg-white p-3 text-base text-black";
@@ -24,7 +24,7 @@ const included = [
   "Move the cursor with your webcam",
   "Click with hand gestures",
   "Toggle control with a global hotkey",
-  "Access the free edition’s source on GitHub",
+  "Access the Python source on GitHub",
 ];
 export function Pro() {
   const price = useRef<HTMLHeadingElement>(null);
@@ -78,24 +78,22 @@ export function Pro() {
     >
       <div className="mx-auto max-w-4xl">
         <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
-          Would you pay ${proPrice} for NonMouse Pro?
+          Turn your desk into a trackpad
         </h2>
         <p className="mx-auto mb-9 mt-3 max-w-xl text-center text-zinc-600">
-          The open-source edition stays free. We’re considering a one-time $
-          {proPrice}
-          USD upgrade for trackpad gestures, custom controls and per-app
-          shortcuts.
+          Tap your desk to click. Slide your finger to drag. Lift it to drop.
+          Would you pay ${proPrice} for that experience on your Mac?
         </p>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="flex flex-col rounded-3xl border bg-white p-6 sm:p-8">
             <h3 className="text-xl font-semibold">NonMouse Free</h3>
             <p className="my-4 text-4xl font-bold">$0</p>
             <p className="text-sm text-zinc-600">
-              Available now for Windows and macOS
+              Open-source Python app · Windows and macOS
             </p>
             <Benefits items={included} />
             <a
-              className={action + " mt-auto border hover:bg-zinc-100"}
+              className={action + " border hover:bg-zinc-100"}
               href="#download"
             >
               Download free
@@ -103,7 +101,7 @@ export function Pro() {
           </div>
           <div className="min-w-0 rounded-3xl bg-zinc-950 p-6 text-white sm:p-8">
             <h3 className="flex flex-wrap items-center justify-between gap-2 text-xl font-semibold">
-              NonMouse Pro
+              NonMouse Pro for Mac
               <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
                 Not yet available
               </span>
@@ -114,12 +112,19 @@ export function Pro() {
                 USD · proposed one-time price
               </span>
             </p>
-            <p className="text-sm text-zinc-300">Everything in Free</p>
-            <Benefits items={included} />
-            <p className="border-t border-white/20 pt-5 text-sm font-semibold">
-              Pro features under consideration
+            <p className="text-sm leading-6 text-zinc-200">
+              We’re planning a complete rewrite in Swift for macOS, designed to
+              make the cursor follow your fingertips more smoothly and
+              precisely.
             </p>
-            <Benefits items={Object.values(ideas)} />
+            <p className="mt-5 text-sm font-semibold">
+              Planned desk and cursor controls
+            </p>
+            <Benefits items={Object.values(desk)} />
+            <p className="border-t border-white/20 pt-5 text-sm font-semibold">
+              More options under consideration
+            </p>
+            <Benefits items={Object.values(controls)} />
             <button
               type="button"
               aria-expanded={open}

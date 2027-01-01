@@ -57,6 +57,15 @@ export function Pro() {
       if (!res.ok) throw Error();
       const result = await res.json();
       if (!result.ok) throw Error();
+      if (result.pending) {
+        setState("pending");
+        track("pro_confirmation_requested", {
+          price_usd: proPrice,
+          feature: String(data.feature),
+          intent: String(data.intent),
+        });
+        return;
+      }
       setState("done");
       if (result.created) {
         track("pro_waitlist_signup", {
@@ -156,7 +165,12 @@ export function Pro() {
           hidden={!open}
           className="mx-auto mt-5 max-w-xl rounded-3xl border bg-white p-6"
         >
-          {state === "done" ? (
+          {state === "pending" ? (
+            <p role="status">
+              Check your inbox and click the confirmation link to join the
+              NonMouse Pro launch list. No order was placed.
+            </p>
+          ) : state === "done" ? (
             <p role="status">
               You’re on the list. We’ll email you if Pro launches. No order was
               placed.

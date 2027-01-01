@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
           <ul className="list-disc pl-6 mb-8">
             <li>Basic website analytics, such as page views, referrers, browser/device information, and approximate region</li>
             <li>Payment-related records provided by Buy Me a Coffee, such as name, email address, purchase amount, payment status, and transaction identifiers</li>
-            <li>For the Pro waitlist, we privately store your email, preferred feature and purchase interest on Vercel to evaluate demand and contact you about Pro. Email bamboo.develop@gmail.com to leave the list or delete your response. We send feature and interest categories, not email addresses, to Google Analytics.</li>
+            <li>For the Pro waitlist, we privately store your email, preferred feature and purchase interest using Vercel for form processing and Brevo for email confirmations and launch notifications when enabled. Earlier registrations may be stored on Vercel. We use your answers to evaluate demand and contact you about Pro. Email bamboo.develop@gmail.com to leave the list or delete your response. We send feature and interest categories, not email addresses, to Google Analytics.</li>
             <li>Messages and contact information you provide when you email us or request support</li>
             <li>Public GitHub activity if you interact with the NonMouse repository</li>
           </ul>

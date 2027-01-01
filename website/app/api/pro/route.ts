@@ -26,7 +26,10 @@ export async function POST(req: Request) {
   if (raw?.website) return Response.json({ ok: true, created: false });
   const result = schema.safeParse(raw);
   if (!result.success) return fail(400);
-  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const brevo = process.env.PRO_WAITLIST_PROVIDER === "brevo";
+  const token = brevo
+    ? process.env.BREVO_API_KEY
+    : process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) return fail(503);
   const key = (s: string) =>
     createHmac("sha256", token).update(s).digest("hex");
@@ -40,6 +43,38 @@ export async function POST(req: Request) {
   if (count > 8) return fail(429);
   const { email, feature, intent } = result.data;
   try {
+    if (brevo) {
+      const list = Number(process.env.BREVO_PRO_LIST_ID);
+      const templateId = Number(process.env.BREVO_PRO_TEMPLATE_ID);
+      if (![list, templateId].every((n) => Number.isSafeInteger(n) && n > 0))
+        return fail(503);
+      const response = await fetch(
+        "https://api.brevo.com/v3/contacts/doubleOptinConfirmation",
+        {
+          method: "POST",
+          redirect: "error",
+          signal: AbortSignal.timeout(8000),
+          headers: {
+            "api-key": token,
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            includeListIds: [list],
+            templateId,
+            attributes: {
+              NM_FEATURE: feature,
+              NM_INTENT: intent,
+              NM_PRICE_USD: proPrice,
+            },
+            redirectionUrl: "https://nonmouse.com/pro-confirmed",
+          }),
+        },
+      );
+      if (!response.ok) return fail(response.status === 429 ? 429 : 502);
+      return Response.json({ ok: true, pending: true });
+    }
     await put(
       `pro${proPrice}/${key(email)}.json`,
       JSON.stringify({

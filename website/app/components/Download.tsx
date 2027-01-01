@@ -68,10 +68,10 @@ export function Download() {
   };
 
   return (
-    <section id="download" className="py-24 bg-background scroll-mt-24">
+    <section id="download" tabIndex={-1} aria-labelledby="download-title" className="py-24 bg-background scroll-mt-24">
       <div className="container px-4 mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Download NonMouse</h2>
+          <h2 id="download-title" className="text-4xl font-bold mb-4">Download NonMouse</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Windows and macOS builds are on this page. The Linux card opens the PyPI install notes.
           </p>
